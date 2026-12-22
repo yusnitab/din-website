@@ -22,16 +22,24 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em}
 a{color:inherit}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
 .logo{font-weight:800;font-size:1.3rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
 .hr{display:flex;align-items:center;gap:1rem}
 .langs{display:flex;border:1px solid var(--line)}
 .langs a{font-weight:700;font-size:.8rem;padding:.3rem .6rem;text-decoration:none}
 .langs a.on{background:var(--ink);color:var(--bg)}
+.dl{display:inline-flex;align-items:center;gap:.5rem;background:#cc4e07;color:#fff;font-weight:700;font-size:.82rem;padding:.4rem .9rem;border-radius:4px;text-decoration:none;line-height:1.4}
+.dl:hover{background:#a83f05}
+.cp{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;margin-left:.4rem;padding-left:1.3rem;border-left:1px solid var(--line)}
+.cp b,.cpbar b{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.cpbar{display:none}
+.burger{display:none;width:40px;height:36px;border:1px solid var(--line);border-radius:4px;background:var(--panel);flex-direction:column;justify-content:center;gap:5px;padding:0 9px;cursor:pointer}
+.burger i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+section[id]{scroll-margin-top:90px}
 .logo img{height:40px;width:auto;display:block}
 nav a{font-weight:600;font-size:.9rem;margin-left:1.4rem;text-decoration:none}
 nav a:hover{color:var(--orange)}
-.hero{padding:4rem 0 4rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2rem 3rem;align-items:center}
+.hero{padding:4rem 1.5rem 4rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2rem 3rem;align-items:center}
 .hp{margin:0;max-height:520px;overflow:hidden;border:1px solid var(--line)}
 .hp img{width:100%;height:100%;object-fit:cover;display:block}
 .disc{grid-column:1/-1}
@@ -91,7 +99,22 @@ section h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;margin-bottom:1r
 .contact .btn{margin-top:.5rem}
 footer{background:var(--dark);color:var(--on-dark);opacity:.8;padding:1.5rem 0;font-size:.85rem;border-top:1px solid #ffffff22}
 @media (max-width:760px){
-  nav a:not(:last-child){display:none}
+  header .wrap{height:60px}
+  section[id]{scroll-margin-top:72px}
+  .hr{gap:.6rem}
+  nav a{margin-left:.8rem;font-size:.82rem}
+  .cp{display:none}
+  .cpbar{display:flex;justify-content:space-between;align-items:center;background:var(--line);padding:.45rem 1.5rem}
+  html.js nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(12,31,79,.18)}
+  html.js header.open nav{display:block}
+  html.js nav a{display:block;margin:0;padding:1rem 1.5rem;border-bottom:1px solid var(--line);font-size:1rem}
+  html.js .burger{display:flex}
+  html.js header.open::after{content:"";position:absolute;top:100%;left:0;right:0;height:100vh;background:rgba(12,31,79,.3);z-index:-1}
+  html.js header.open .burger{background:var(--ink);border-color:var(--ink)}
+  html.js header.open .burger i{background:var(--bg)}
+  html.js header.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  html.js header.open .burger i:nth-child(2){opacity:0}
+  html.js header.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .about,.core,.cgrid,.floor .body{grid-template-columns:1fr}
   .flow,.values,.floor .ph{grid-template-columns:1fr 1fr}
   .vm,.vm .values{grid-template-columns:1fr}
@@ -116,12 +139,19 @@ footer{background:var(--dark);color:var(--on-dark);opacity:.8;padding:1.5rem 0;f
 <meta property="og:locale:alternate" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PT. Dimensi Inovasi Nusantara", "alternateName": "DIN", "url": "https://www.dimensi-inovasi.com/", "logo": "https://www.dimensi-inovasi.com/images/logo-din.png", "slogan": "Always Innovate to Elevate", "foundingDate": "2021-01-27", "email": "Marketing@dimensi-inovasi.com", "telephone": "+62 899 1827 176", "address": {"@type": "PostalAddress", "streetAddress": "Menara BPJamsostek, Gedung Selatan Lantai 2, Jl. Jend. Gatot Subroto Kav. 38, Kuningan Barat, Mampang Prapatan", "addressLocality": "Jakarta Selatan", "addressRegion": "DKI Jakarta", "postalCode": "12710", "addressCountry": "ID"}}</script>
+<script>document.documentElement.className+=" js"</script>
 </head>
 <body>
-<header><div class="wrap">
+<header id="top"><div class="wrap">
   <a class="logo" href="#" aria-label="DIN, Always innovate to elevate"><img src="../images/logo-din.png" width="480" height="309" alt="DIN"></a>
-  <div class="hr"><nav><a href="#about">About</a><a href="#services">Services</a><a href="#workflow">Workflow</a><a href="#contact">Contact</a></nav><div class="langs"><a href="../" hreflang="id">ID</a><a href="./" hreflang="en" class="on" aria-current="true">EN</a></div></div>
+  <div class="hr">
+    <nav id="mainnav" aria-label="Menu"><a href="#about">About</a><a href="#services">Services</a><a href="#workflow">Workflow</a><a href="#contact">Contact</a></nav>
+    <div class="langs"><a href="../" hreflang="id">ID</a><a href="./" hreflang="en" class="on" aria-current="true">EN</a></div>
+    <div class="cp"><b>Company Profile</b><a class="dl" href="../files/Company-Profile-DIN.pdf" download="Company-Profile-DIN.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download</a></div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i><i></i><i></i></button>
+  </div>
 </div></header>
+<div class="cpbar"><b>Company Profile</b><a class="dl" href="../files/Company-Profile-DIN.pdf" download="Company-Profile-DIN.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download</a></div>
 
 <main>
 <div class="wrap hero">
@@ -220,5 +250,13 @@ footer{background:var(--dark);color:var(--on-dark);opacity:.8;padding:1.5rem 0;f
 </main>
 <footer><div class="wrap">© 2026 PT. Dimensi Inovasi Nusantara. Always innovate to elevate.</div></footer>
 
+<script>
+(function(){var d=document,hd=d.getElementById("top"),b=hd.querySelector(".burger");
+function set(o){hd.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}
+b.addEventListener("click",function(){set(!hd.classList.contains("open"))});
+hd.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
+d.addEventListener("click",function(e){if(e.target===hd)set(false)});
+d.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});})();
+</script>
 </body>
 </html>
